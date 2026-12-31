@@ -34,14 +34,16 @@ Praktischer Workaround: zweites Anker-Konto mit E‑Mail+Passwort anlegen, Power
 | LAN | `lan` **(empfohlen bei Apple Sign-In)** | Modbus TCP zum Smart Meter Gen 2; SB2-IP nur Probe/Inventar |
 | Cloud | `cloud` | Anker Power Cloud API — nur mit Passwort-Konto / freigegebenem Zweitkonto |
 
-### Heimnetz-IPs (Defaults)
+### Heimnetz-Adressen (lokale Konfiguration)
 
-| Gerät | Default IP | Port |
+| Gerät | Lokale Einstellung | Port |
 | --- | --- | --- |
-| Solarbank 2 E1600 Pro | `192.168.178.190` | 502 (Probe; kein öffentliches SB2-LAN-API) |
-| Smart Meter Gen 2 | `192.168.178.83` | 502 (Modbus TCP) |
+| Solarbank 2 E1600 Pro | `SOLARBANK_HOST` (optional) | 502 (Probe; kein öffentliches SB2-LAN-API) |
+| Smart Meter Gen 2 | `SMART_METER_HOST` | 502 (Modbus TCP) |
 
-Konfigurierbar über `.env.local` (`SOLARBANK_HOST`, `SMART_METER_HOST`, …) oder die Einstellungen in der UI.
+Geräte-Adressen sind im Repository absichtlich nicht voreingestellt. Trage die eigenen Adressen in `.env.local` (`SOLARBANK_HOST`, `SMART_METER_HOST`, …) oder in den Einstellungen der UI ein. Der Mock-Modus funktioniert auch ohne Adressen.
+
+Wetterdaten sind optional: `WEATHER_LAT` und `WEATHER_LON` in der lokalen `.env.local` setzen, bei Bedarf `WEATHER_LOCATION` ergänzen. Ohne gültige Koordinaten werden keine Wetteranfragen gesendet. `WEATHER_ENABLED=false` schaltet Wetterabfragen auch bei gültigen Koordinaten aus. Persönliche Adressen und Koordinaten nicht committen.
 
 **Wichtig:** Eine Cloud-VM erreicht private `192.168.x.x`-Adressen nicht. LAN-Modus auf einem Rechner im Heimnetz (oder per VPN) starten. Modbus TCP am Smart Meter in der Anker-App unter Drittanbieter-/Modbus-Kontrolle aktivieren.
 

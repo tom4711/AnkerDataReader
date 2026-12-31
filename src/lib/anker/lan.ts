@@ -5,6 +5,9 @@ import { hasAnkerCredentials } from "@/lib/config";
 import { fetchAnkerSample } from "@/lib/anker/client";
 
 function probeTcp(host: string, port: number, timeoutMs = 1500): Promise<DeviceReachability> {
+  if (!host.trim()) {
+    return Promise.resolve({ host, port, reachable: false, detail: "Geräte-Adresse nicht konfiguriert" });
+  }
   return new Promise((resolve) => {
     const socket = new net.Socket();
     let settled = false;
@@ -48,6 +51,9 @@ export async function fetchLanSample(devices: DeviceEndpoints): Promise<{
   sample: NormalizedSample;
   reachability: { smartMeter: DeviceReachability; solarbank: DeviceReachability };
 }> {
+  if (!devices.smartMeterHost.trim()) {
+    throw new Error("Smart-Meter-Adresse zuerst in den Einstellungen oder SMART_METER_HOST konfigurieren.");
+  }
   const reachability = await probeDevices(devices);
 
   if (!reachability.smartMeter.reachable) {
@@ -151,4 +157,4 @@ export async function fetchLanSample(devices: DeviceEndpoints): Promise<{
 export const LAN_LIMITATIONS_DE =
   "Smart Meter Gen 2: lokales Modbus TCP (Port 502, in der Anker-App aktivieren). " +
   "Solarbank 2 E1600 Pro: kein öffentliches LAN-API — Cloud oder Mock. " +
-  "Dieses Cloud-Environment erreicht private IPs (192.168.178.x) nicht; LAN-Modus auf einem Rechner im Heimnetz starten.";
+  "Dieses Cloud-Environment erreicht private LAN-Adressen nicht; LAN-Modus auf einem Rechner im Heimnetz starten.";

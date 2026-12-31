@@ -21,10 +21,6 @@ export interface WeatherConfig {
   cacheSeconds: number;
 }
 
-const DEFAULT_LAT = 48.097537;
-const DEFAULT_LON = 12.018481;
-const DEFAULT_LABEL = "Berg 11, Steinhöring";
-
 type CacheState = { sample: WeatherSample; expiresAt: number };
 
 const globalForWeather = globalThis as unknown as { __ankerWeatherCache?: CacheState };
@@ -34,11 +30,15 @@ export function getWeatherConfig(): WeatherConfig {
     process.env.WEATHER_ENABLED === "0" ||
     process.env.WEATHER_ENABLED === "false" ||
     process.env.WEATHER_ENABLED === "off";
+  const latitude = Number(process.env.WEATHER_LAT?.trim() || NaN);
+  const longitude = Number(process.env.WEATHER_LON?.trim() || NaN);
+  const validCoordinates = Number.isFinite(latitude) && Math.abs(latitude) <= 90 &&
+    Number.isFinite(longitude) && Math.abs(longitude) <= 180;
   return {
-    enabled: !disabled,
-    latitude: Number(process.env.WEATHER_LAT || DEFAULT_LAT),
-    longitude: Number(process.env.WEATHER_LON || DEFAULT_LON),
-    locationLabel: (process.env.WEATHER_LOCATION || DEFAULT_LABEL).trim(),
+    enabled: !disabled && validCoordinates,
+    latitude,
+    longitude,
+    locationLabel: process.env.WEATHER_LOCATION?.trim() || "Konfigurierter Standort",
     cacheSeconds: Math.max(60, Number(process.env.WEATHER_CACHE_SECONDS || 600)),
   };
 }
