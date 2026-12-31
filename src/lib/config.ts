@@ -5,11 +5,11 @@ import type { AppConfig, DataSourceMode, DeviceEndpoints } from "@/lib/types";
 const DATA_DIR = path.join(process.cwd(), "data");
 const CONFIG_PATH = path.join(DATA_DIR, "config.json");
 
-/** User home LAN defaults (FritzBox .178 net). Cloud VMs cannot reach these. */
+/** Device addresses must be configured locally per installation. */
 export const DEFAULT_DEVICES: DeviceEndpoints = {
-  solarbankHost: "192.168.178.190",
+  solarbankHost: "",
   solarbankPort: 502,
-  smartMeterHost: "192.168.178.83",
+  smartMeterHost: "",
   smartMeterPort: 502,
   modbusUnitId: 1,
 };

@@ -12,9 +12,9 @@ const patchSchema = z.object({
   siteId: z.string().nullable().optional(),
   devices: z
     .object({
-      solarbankHost: z.string().min(1).optional(),
+      solarbankHost: z.string().trim().optional(),
       solarbankPort: z.number().int().min(1).max(65535).optional(),
-      smartMeterHost: z.string().min(1).optional(),
+      smartMeterHost: z.string().trim().optional(),
       smartMeterPort: z.number().int().min(1).max(65535).optional(),
       modbusUnitId: z.number().int().min(1).max(247).optional(),
     })

@@ -223,11 +223,10 @@ export function Dashboard() {
             <div>
               <p className="font-heading font-semibold">Geräte-IPs</p>
               <p className="text-muted-foreground mt-1">
-                Solarbank: {status.status.devices.solarbankHost}:{status.status.devices.solarbankPort}
+                Solarbank: {status.status.devices.solarbankHost ? `${status.status.devices.solarbankHost}:${status.status.devices.solarbankPort}` : "Nicht konfiguriert"}
               </p>
               <p className="text-muted-foreground">
-                Smart Meter: {status.status.devices.smartMeterHost}:
-                {status.status.devices.smartMeterPort}
+                Smart Meter: {status.status.devices.smartMeterHost ? `${status.status.devices.smartMeterHost}:${status.status.devices.smartMeterPort}` : "Nicht konfiguriert"}
               </p>
             </div>
             <div>

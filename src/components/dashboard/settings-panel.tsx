@@ -64,9 +64,7 @@ export function SettingsPanel({ config, ankerConfigured, onSaved }: SettingsPane
         <h2 className="font-heading text-lg font-semibold">Einstellungen</h2>
         <p className="text-muted-foreground mt-1 text-sm">
           Poll-Intervall, Datenquelle und lokale Geräte-IPs. Bei Apple Sign-In: LAN/Modbus
-          bevorzugen (Cloud braucht E‑Mail/Passwort). Standard-IPs: Solarbank{" "}
-          <code className="text-foreground">192.168.178.190</code>, Smart Meter{" "}
-          <code className="text-foreground">192.168.178.83</code>.
+          bevorzugen (Cloud braucht E‑Mail/Passwort). Die Geräte-Adressen werden lokal eingestellt.
         </p>
       </div>
 
@@ -111,7 +109,7 @@ export function SettingsPanel({ config, ankerConfigured, onSaved }: SettingsPane
             id="sb-host"
             value={solarbankHost}
             onChange={(e) => setSolarbankHost(e.target.value)}
-            placeholder="192.168.178.190"
+            placeholder="Geräte-Adresse im Heimnetz"
           />
           <p className="text-muted-foreground text-xs">
             SB2 hat kein öffentliches LAN-API; IP wird für Inventar/Probe gespeichert.
@@ -125,7 +123,7 @@ export function SettingsPanel({ config, ankerConfigured, onSaved }: SettingsPane
               id="meter-host"
               value={smartMeterHost}
               onChange={(e) => setSmartMeterHost(e.target.value)}
-              placeholder="192.168.178.83"
+              placeholder="Geräte-Adresse im Heimnetz"
               className="flex-1"
             />
             <Input
